@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * TenantMigration
+ * 
+ * Example migration for tenant-specific tables.
+ * This migration can be used as a template for creating tables
+ * that will be created in each tenant's database.
+ */
+return new class extends Migration
+{
+    /**
+     * Run the migrations
+     *
+     * @return void
+     */
+    public function up(): void
+    {
+        // Replace 'example_table' with your actual table name
+        Schema::create('example_table', function (Blueprint $table) {
+            $table->id();
+            
+            // Add your columns here
+            // $table->string('name');
+            // $table->text('description')->nullable();
+            // $table->boolean('is_active')->default(true);
+            
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations
+     *
+     * @return void
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('example_table');
+    }
+};

@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+/**
+ * TenantModel
+ * 
+ * Example model for tenant-scoped data.
+ * All queries should be filtered by tenant_id.
+ */
+class ExampleModel extends Model
+{
+    use HasFactory;
+
+    /**
+     * The attributes that are mass assignable
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'tenant_id',
+        'name',
+        'description',
+    ];
+
+    /**
+     * Scope to filter by current tenant
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeCurrentTenant($query)
+    {
+        return $query->where('tenant_id', tenant_id());
+    }
+
+    /**
+     * Get the tenant
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function tenant()
+    {
+        return $this->belongsTo(\DevCortes\LaravelMultitenant\Models\Tenant::class);
+    }
+}

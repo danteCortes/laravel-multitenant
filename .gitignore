@@ -1,0 +1,17 @@
+vendor/
+node_modules/
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log
+composer.lock
+package-lock.json
+npm-debug.log
+yarn-error.log
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.phpunit.result.cache

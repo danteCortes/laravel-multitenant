@@ -1,0 +1,30 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+/**
+ * TenantSeeder
+ * 
+ * Example seeder for tenant-specific data.
+ * This seeder is run when creating or migrating a tenant.
+ */
+class ExampleSeeder extends Seeder
+{
+    /**
+     * Run the database seeds
+     *
+     * @return void
+     */
+    public function run(): void
+    {
+        // Example: Create sample data for the tenant
+        // 
+        // \App\Models\ExampleModel::factory()
+        //     ->count(10)
+        //     ->create([
+        //         'tenant_id' => tenant_id(),
+        //     ]);
+    }
+}
